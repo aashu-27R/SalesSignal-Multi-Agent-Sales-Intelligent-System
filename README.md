@@ -2,6 +2,8 @@
 
 SalesSignal is a multi-agent sales intelligence demo built with Node.js, TypeScript, LangGraph.js, and OpenAI. It reads synthetic B2B leads, extracts deal signals, scores each lead with BANT, flags deal risk, and drafts personalized outreach with no manual handoff between steps.
 
+It now runs as a small HTTP service, which makes it easy to deploy on Render for a live demo.
+
 ## Architecture
 
 The pipeline runs four agents in sequence:
@@ -44,10 +46,20 @@ Install dependencies:
 npm install
 ```
 
-Run the app:
+Run the app locally:
 
 ```bash
 npm run dev
+```
+
+Open these endpoints after startup:
+
+```text
+http://localhost:10000/healthz
+http://localhost:10000/api/leads
+http://localhost:10000/api/analyze
+http://localhost:10000/api/analyze?lead=2
+http://localhost:10000/api/analyze-all
 ```
 
 Build the app:
@@ -75,6 +87,25 @@ LANGSMITH_PROJECT=salessignal-demo
 ```
 
 LangSmith tracing is controlled through environment variables supported by LangChain, so once the keys are set the graph runs will appear there automatically.
+
+## Render Deploy
+
+Render's current docs say Node web services should bind to `0.0.0.0`, use a start command such as `npm start`, and default to port `10000`. Free web services also spin down after 15 minutes without inbound traffic.
+
+Sources:
+
+- [Render Web Services](https://render.com/docs/web-services/)
+- [Render Deploys](https://render.com/docs/deploys/)
+- [Render Free Tier](https://render.com/free)
+
+This repo includes [render.yaml](/Users/aashrithasankineni/Desktop/SalesSignal-Multi Agent Sales Intelligent System/salesSignal/render.yaml), so you can deploy it with Render Blueprints or by creating a Web Service manually.
+
+Manual settings if you create the service in the dashboard:
+
+- Build command: `npm install && npm run build`
+- Start command: `npm start`
+- Health check path: `/healthz`
+- Environment variables: `OPENAI_API_KEY`, optional `LANGSMITH_API_KEY`, optional `LANGSMITH_PROJECT`, optional `OPENAI_MODEL`
 
 ## Braintrust
 
