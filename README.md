@@ -3,6 +3,7 @@
 SalesSignal is a multi-agent sales intelligence demo built with Node.js, TypeScript, LangGraph.js, and OpenAI. It reads synthetic B2B leads, extracts deal signals, scores each lead with BANT, flags deal risk, and drafts personalized outreach with no manual handoff between steps.
 
 It now runs as a small HTTP service, which makes it easy to deploy on Render for a live demo.
+It also supports `DEMO_MODE`, so the homepage can open with precomputed results and no live model call.
 
 ## Architecture
 
@@ -62,6 +63,8 @@ http://localhost:10000/api/analyze?lead=2
 http://localhost:10000/api/analyze-all
 ```
 
+In `DEMO_MODE=true`, the homepage `/` instantly renders a polished demo view with all five leads and their precomputed agent outputs.
+
 Build the app:
 
 ```bash
@@ -81,12 +84,15 @@ Set these in `.env`:
 ```bash
 OPENAI_API_KEY=your_openai_api_key_here
 OPENAI_MODEL=gpt-4o
+DEMO_MODE=true
 LANGSMITH_TRACING=true
 LANGSMITH_API_KEY=your_langsmith_api_key_here
 LANGSMITH_PROJECT=salessignal-demo
 ```
 
 LangSmith tracing is controlled through environment variables supported by LangChain, so once the keys are set the graph runs will appear there automatically.
+
+When `DEMO_MODE=true`, the app does not require `OPENAI_API_KEY` for the homepage or API demo responses. Set `DEMO_MODE=false` when you want live OpenAI-backed analysis again.
 
 ## Render Deploy
 
@@ -106,6 +112,7 @@ Manual settings if you create the service in the dashboard:
 - Start command: `npm start`
 - Health check path: `/healthz`
 - Environment variables: `OPENAI_API_KEY`, optional `LANGSMITH_API_KEY`, optional `LANGSMITH_PROJECT`, optional `OPENAI_MODEL`
+- Recommended public demo setting: `DEMO_MODE=true`
 
 ## Braintrust
 
